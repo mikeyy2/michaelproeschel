@@ -173,7 +173,7 @@ h1 { font-size: clamp(34px, 7.4vw, 92px); min-height: 1.05em; white-space: nowra
 .art { color: var(--ink); font-size: 16px; line-height: 1.4; }
 .art span { color: var(--soft); }
 
-/* Thursday: a week drawn as a voice waveform, loudest on Thursday */
+/* Thursday: voice waveform with seven bars, one per day, loudest on the fourth */
 .week { display: flex; height: clamp(280px, 38vw, 460px); gap: clamp(6px, 1.4vw, 18px); }
 .week div { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .week i { flex: 1; width: 100%; display: grid; align-items: center; }
@@ -186,8 +186,6 @@ h1 { font-size: clamp(34px, 7.4vw, 92px); min-height: 1.05em; white-space: nowra
   animation: speak 2.4s var(--t) ease-in-out infinite;
 }
 .week .on i::before { opacity: 1; }
-.week span { margin-top: 16px; font-size: clamp(13px, 1.3vw, 16px); }
-.week .on span { color: var(--accent); font-weight: 700; }
 @keyframes speak { 50% { transform: scaleY(0.72); } }
 
 /* Stride: phone */
