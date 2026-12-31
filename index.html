@@ -4,955 +4,221 @@
     <meta charset="UTF-8" />
     <title>Michael Proeschel</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Michael Proeschel studies software and AI at Iowa State University and is joining RSM full time as an App Developer. See what I've built." />
+    <meta property="og:title" content="Michael Proeschel" />
+    <meta property="og:description" content="Studying software and AI at Iowa State University, joining RSM as an App Developer. See what I've built." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://michaelproeschel.com/" />
+    <meta property="og:image" content="https://michaelproeschel.com/images/profile.jpg" />
+    <link rel="icon" href="images/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="manifest" href="images/site.webmanifest" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Lock scrolling before first paint; script.js unlocks it when the intro ends -->
     <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: [
-                "system-ui",
-                "ui-sans-serif",
-                "-apple-system",
-                "BlinkMacSystemFont",
-                "sans-serif",
-              ],
-              mono: [
-                "ui-monospace",
-                "SFMono-Regular",
-                "Menlo",
-                "Monaco",
-                "Consolas",
-                "monospace",
-              ],
-            },
-          },
-        },
-      };
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("intro");
+      try {
+        if (localStorage.getItem("mode") === "light")
+          document.documentElement.dataset.mode = "light";
+      } catch (e) {}
     </script>
-    <style>
-      /* Smooth theme transition */
-      body {
-        transition: background-color 0.8s ease, color 0.6s ease;
-      }
-
-      body article,
-      body footer,
-      body header {
-        transition: background-color 0.8s ease, border-color 0.7s ease;
-      }
-
-      /* Keep Biltmore course dark in light mode (remove the "white fog") */
-      body.theme-light .caddie-course {
-        background-image: linear-gradient(
-          to top,
-          #a7f3d0 0%,
-          /* soft green at bottom */ #ecfdf5 40%,
-          /* very light green mid */ #ffffff 100% /* white at top */
-        );
-        border-color: #e5e7eb;
-        /* match other light cards */
-      }
-
-      /* Fake pointer */
-      #fake-ptr {
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        opacity: 0;
-        transition: opacity 0.15s ease, left 0.55s cubic-bezier(.4,0,.2,1), top 0.55s cubic-bezier(.4,0,.2,1);
-      }
-      #fake-ptr.click-anim { transform: scale(0.82); transition: transform 0.07s ease; }
-
-      /* Fake context menu */
-      .fake-ctx {
-        position: fixed;
-        z-index: 9998;
-        background: #1d1d1f;
-        border: 1px solid rgba(255,255,255,0.11);
-        border-radius: 10px;
-        padding: 4px 0;
-        min-width: 168px;
-        box-shadow: 0 12px 48px rgba(0,0,0,0.7);
-        font-size: 13px;
-        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-        opacity: 0;
-        transform: scale(0.94) translateY(-3px);
-        transform-origin: top left;
-        transition: opacity 0.12s ease, transform 0.12s ease;
-      }
-      .fake-ctx.open { opacity: 1; transform: scale(1) translateY(0); }
-      .ctx-row {
-        padding: 5px 14px;
-        color: #e5e5ea;
-        border-radius: 6px;
-        margin: 1px 4px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .ctx-row.dim { color: #505055; }
-      .ctx-row.hi  { background: #0a84ff; color: #fff; }
-      .ctx-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 3px 0; }
-
-      /* Typewriter cursor */
-      .tw-cursor {
-        display: inline-block;
-        margin-left: 2px;
-        animation: tw-blink 0.65s step-end infinite;
-      }
-      .tw-cursor.done {
-        opacity: 0;
-        animation: none;
-      }
-      @keyframes tw-blink {
-        0%, 100% { opacity: 1; }
-        50%       { opacity: 0; }
-      }
-
-      /* Timeline */
-      .tl-wrap {
-        max-width: 520px;
-        margin: 0 auto;
-      }
-      .tl-entry {
-        position: relative;
-        padding-left: 28px;
-        padding-bottom: 36px;
-        margin-left: 7px;
-        border-left: 1px solid #2a2a2a;
-      }
-      .tl-entry:last-child {
-        padding-bottom: 0;
-        border-left-color: transparent;
-      }
-      .tl-dot {
-        position: absolute;
-        left: -7px;
-        top: 3px;
-        width: 13px;
-        height: 13px;
-        border-radius: 50%;
-        border: 1px solid;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .tl-dot-inner {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-      }
-      .tl-dot-sky   { border-color: #38bdf8; background-color: #050e18; }
-      .tl-dot-sky   .tl-dot-inner { background-color: #38bdf8; }
-      .tl-dot-green { border-color: #34d399; background-color: #051510; }
-      .tl-dot-green .tl-dot-inner { background-color: #34d399; }
-      .tl-dot-gray  { border-color: #525252; background-color: #0d0d0d; }
-      .tl-dot-gray  .tl-dot-inner { background-color: #525252; }
-
-      /* Light mode overrides */
-      body.theme-light .tl-entry { border-left-color: #d1d5db; }
-      body.theme-light .tl-entry p.text-white { color: #111827; }
-      body.theme-light .tl-dot-sky  { background-color: #e0f2fe; }
-      body.theme-light .tl-dot-green { background-color: #d1fae5; }
-      body.theme-light .tl-dot-gray  { background-color: #f3f4f6; }
-
-      /* Base transition for all tabs */
-      .tab-button {
-        transition: background-color 0.15s ease-out, color 0.15s ease-out;
-      }
-
-      /* Dark mode hover for inactive tabs */
-      body:not(.theme-light) .tab-button:not(.bg-white):hover {
-        background-color: #1a1a1a;
-        color: #e5e7eb;
-      }
-
-      /* Light mode hover for inactive tabs */
-      body.theme-light .tab-button:not(.bg-white):hover {
-        background-color: #e5e7eb;
-        /* neutral-200 */
-        color: #111827;
-        /* slate-900 */
-      }
-
-      /* Drew's "Today · Friday" pill – light mode */
-      body.theme-light .dmd-today-pill {
-        background-color: #ffffff;
-        /* white pill */
-        border-color: #e5e7eb;
-      }
-
-      body.theme-light .dmd-today-text {
-        color: #111827;
-        /* dark text on light pill */
-      }
-
-      /* Drew's – day-of-week pills */
-      .dmd-day {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 1.5rem;
-        /* ~h-6 */
-        border-radius: 0.5rem;
-        /* rounded-lg */
-        border: 1px solid #1f2933;
-        /* neutral-800-ish */
-        background-color: #020617;
-        /* near-black */
-        color: #9ca3af;
-        /* neutral-400 */
-        cursor: pointer;
-        transition: background-color 0.15s ease-out, border-color 0.15s ease-out,
-          color 0.15s ease-out, box-shadow 0.15s ease-out;
-        padding-inline: 0.5rem;
-      }
-
-      .dmd-day:hover {
-        background-color: #111827;
-        /* slate-900-ish */
-        border-color: #4b5563;
-        /* slate-600-ish */
-        color: #e5e7eb;
-        /* neutral-200 */
-      }
-
-      .dmd-day-active {
-        border-color: #34d399;
-        /* emerald-400 */
-        background-color: rgba(16, 185, 129, 0.16);
-        /* soft green fill */
-        color: #bbf7d0;
-        /* emerald-100 */
-        box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
-      }
-
-      /* Light mode versions */
-      body.theme-light .dmd-day {
-        background-color: #f9fafb;
-        /* light grey */
-        border-color: #e5e7eb;
-        color: #4b5563;
-        /* slate-600 */
-      }
-
-      body.theme-light .dmd-day:hover {
-        background-color: #e5f6ff;
-        /* faint blue highlight */
-        border-color: #cbd5f5;
-        color: #111827;
-      }
-
-      body.theme-light .dmd-day-active {
-        background-color: #dcfce7;
-        /* emerald-100 */
-        border-color: #22c55e;
-        /* emerald-500 */
-        color: #166534;
-        /* emerald-800 */
-        box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.45);
-      }
-
-      .caddie-flag {
-        transform-origin: left center;
-        transform: rotate(-14deg);
-      }
-
-      .caddie-ball,
-      .caddie-ball-shadow,
-      .caddie-distance {
-        transform: translate3d(0, 0, 0);
-      }
-
-      /* animate when the card is hovered */
-      .group:hover .caddie-ball {
-        animation: caddie-roll 0.9s linear forwards;
-      }
-
-      .group:hover .caddie-ball-shadow {
-        animation: caddie-shadow 0.9s linear forwards;
-      }
-
-      .group:hover .caddie-distance {
-        animation: caddie-distance-fill 0.9s linear forwards;
-      }
-
-      /* simple, smooth arc to the hole */
-      @keyframes caddie-roll {
-        0% {
-          transform: translate3d(0, 0, 0);
-        }
-
-        100% {
-          transform: translate3d(135px, -4px, 0);
-        }
-      }
-
-      /* shadow follows underneath */
-      @keyframes caddie-shadow {
-        0% {
-          transform: translate3d(0, 0, 0) scaleX(1);
-        }
-
-        100% {
-          transform: translate3d(135px, 0, 0) scaleX(0.9);
-        }
-      }
-
-      /* distance bar fills once, left → right */
-      @keyframes caddie-distance-fill {
-        0% {
-          transform: translateX(-100%);
-        }
-
-        100% {
-          transform: translateX(0%);
-        }
-      }
-
-      /* Light mode adjustments for this card */
-      body.theme-light .experience-card .dmd-road {
-        background-color: #e5e7eb;
-        border-color: #d4d4d8;
-      }
-
-      body.theme-light .experience-card .dmd-centerline {
-        background-image: repeating-linear-gradient(
-          to right,
-          rgba(55, 65, 81, 0.9) 0,
-          rgba(55, 65, 81, 0.9) 10px,
-          transparent 10px,
-          transparent 18px
-        );
-      }
-
-      body.theme-light .experience-card .dmd-car > div:first-child {
-        background-image: linear-gradient(to right, #f3f4f6, #e5e7eb);
-        border-color: #9ca3af;
-      }
-
-      body.theme-light .experience-card .dmd-sparkle {
-        border-color: rgba(16, 185, 129, 0.7);
-      }
-
-      .stocksight-crosshair {
-        opacity: 0;
-        transition: opacity 0.12s ease-out;
-        pointer-events: none;
-      }
-
-      .stocksight-line {
-        transition: transform 0.15s ease-out;
-      }
-
-      /* Dark theme: soften blacks to dark grey */
-      body:not(.theme-light) {
-        background-color: #1e1e1e;
-      }
-
-      body:not(.theme-light) .bg-black,
-      body:not(.theme-light) .bg-neutral-950 {
-        background-color: #252525;
-      }
-
-      body:not(.theme-light) .bg-neutral-950\/80 {
-        background-color: rgba(37, 37, 37, 0.8);
-      }
-
-      body:not(.theme-light) .bg-neutral-900 {
-        background-color: #2e2e2e;
-      }
-
-      /* Light theme overrides (dark remains the default) */
-      body.theme-light {
-        background-color: #f9fafb;
-        /* light gray */
-        color: #020617;
-        /* slate-950-ish */
-      }
-
-      body.theme-light .bg-black,
-      body.theme-light .bg-neutral-950 {
-        background-color: #ffffff;
-      }
-
-      body.theme-light .border-neutral-900,
-      body.theme-light .border-neutral-800,
-      body.theme-light .border-neutral-700 {
-        border-color: #e5e7eb;
-      }
-
-      body.theme-light .text-neutral-200,
-      body.theme-light .text-neutral-300,
-      body.theme-light .text-neutral-400,
-      body.theme-light .text-neutral-500 {
-        color: #111827;
-      }
-
-      /* Tabs look nicer in light mode */
-      body.theme-light .border-neutral-800.rounded-full {
-        border-color: #e5e7eb;
-        background-color: #f3f4f6;
-      }
-
-      /* Light mode styles for the toggle button itself */
-      body.theme-light #theme-toggle {
-        background-color: #e5e7eb;
-        color: #111827;
-        border-color: #d1d5db;
-      }
-
-      body.theme-light .bg-neutral-950\/80,
-      body.theme-light .bg-neutral-900 {
-        background-color: #ffffff;
-        /* inner "screens" / cards */
-      }
-
-      body.theme-light .border-neutral-800,
-      body.theme-light .border-neutral-900,
-      body.theme-light .border-neutral-700 {
-        border-color: #e5e7eb;
-        /* lighter borders (you may already have this) */
-      }
-
-      /* Optional: soften text color inside cards a bit */
-      body.theme-light .text-neutral-300,
-      body.theme-light .text-neutral-400,
-      body.theme-light .text-neutral-500 {
-        color: #111827;
-      }
-
-      /* Project card titles in light mode */
-      body.theme-light #tab-projects article h2 {
-        color: #111827;
-      }
-
-      /* Opacity-variant backgrounds missed by the generic override */
-      body.theme-light .bg-neutral-900\/80 {
-        background-color: rgba(243, 244, 246, 0.8);
-      }
-
-      body.theme-light .bg-neutral-900\/40 {
-        background-color: rgba(243, 244, 246, 0.4);
-      }
-    </style>
   </head>
 
-  <body class="min-h-screen bg-black text-white antialiased">
-    <button
-      id="theme-toggle"
-      class="fixed top-4 right-4 z-50 w-9 h-9 flex items-center justify-center border border-neutral-700 rounded-md bg-neutral-950 text-neutral-200 hover:border-white hover:text-white text-sm"
-      type="button"
-      aria-label="Toggle light mode"
-    >
-      ☀
-    </button>
+  <body>
+    <button id="theme-toggle" type="button" aria-label="Toggle light mode"><span class="sun">☀</span><span class="moon">☾</span></button>
 
-    <!-- HERO / TOP SECTION -->
-    <header class="min-h-screen flex items-center">
-      <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4">
-          <span id="typewriter"></span><span id="tw-cursor" class="tw-cursor">|</span>
-        </h1>
-
-<p class="text-sm sm:text-base md:text-lg text-neutral-200 max-w-2xl leading-relaxed">
-  <span id="bio-text" class="block min-h-[5em]"></span>
-</p>
+    <header class="hero" data-tone>
+      <div class="hero-inner">
+        <h1 aria-label="Hi, I'm Michael Proeschel"><span id="typewriter" aria-hidden="true">Hi, I'm Michael Proeschel</span><span id="tw-cursor" aria-hidden="true">|</span></h1>
+        <p id="bio">I'm studying software and AI at Iowa State University, and I'll be joining RSM full time as an App Developer. Check out what I have done below and feel free to reach out!</p>
+        <nav class="hero-links" aria-label="Page">
+          <a class="button" href="#projects">See projects</a>
+          <a class="link" href="#contact">Contact</a>
+        </nav>
       </div>
     </header>
 
-    <!-- WORK SECTION: TABS + CARDS -->
-    <main id="work" class="pb-16">
-      <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-6">
-<h2 class="text-sm font-semibold tracking-[0.2em] uppercase text-neutral-400 text-center mb-3">
-  Contact
-</h2>
-        <!-- Contact links -->
-        <div class="flex items-center justify-center gap-5 mb-6 text-xs text-neutral-500">
-          <a href="mailto:mikeypro24@gmail.com" class="hover:text-neutral-300 transition-colors">Email</a>
-          <span class="text-neutral-700">·</span>
-          <a href="https://www.linkedin.com/in/michael-proeschel/" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-300 transition-colors">LinkedIn</a>
-          <span class="text-neutral-700">·</span>
-          <a href="https://github.com/mikeyy2" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-300 transition-colors">GitHub</a>
+    <main id="projects">
+      <!-- Thursday -->
+      <section class="project thursday" data-tone>
+        <div class="copy">
+          <h2>Thursday</h2>
+          <p class="lead">A personal AI assistant. My own mini Jarvis.</p>
         </div>
-
-        <!-- Tabs -->
-        <div
-          class="border border-neutral-800 rounded-full p-1 mb-8 flex max-w-md mx-auto justify-center"
-        >
-          <button
-            class="tab-button flex-1 rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-center bg-white text-black"
-            data-target="tab-projects"
-          >
-            Projects
-          </button>
-          <button
-            class="tab-button flex-1 rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-center text-neutral-300"
-            data-target="tab-experience"
-          >
-            Experience
-          </button>
+        <div class="art" aria-hidden="true">
+          <div class="week">
+            <div><i style="--h:22%;--t:0s"></i><span>Mon</span></div>
+            <div><i style="--h:38%;--t:.2s"></i><span>Tue</span></div>
+            <div><i style="--h:62%;--t:.4s"></i><span>Wed</span></div>
+            <div class="on"><i style="--h:92%;--t:.6s"></i><span>Thu</span></div>
+            <div><i style="--h:62%;--t:.4s"></i><span>Fri</span></div>
+            <div><i style="--h:38%;--t:.2s"></i><span>Sat</span></div>
+            <div><i style="--h:22%;--t:0s"></i><span>Sun</span></div>
+          </div>
         </div>
+      </section>
 
-        <!-- PROJECTS PANEL -->
-        <section id="tab-projects" class="tab-panel active space-y-6">
-          <!-- <h2
-            class="text-sm font-semibold tracking-[0.2em] uppercase text-neutral-400 text-center"
-          >
-            Projects
-          </h2> -->
-
-          <div class="grid gap-5 md:grid-cols-2">
-
-            <!-- Stride -->
-            <article class="group relative flex flex-col overflow-hidden border border-neutral-800 rounded-3xl bg-neutral-950/80 hover:border-neutral-600 hover:bg-neutral-900/90">
-              <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div class="absolute -inset-20 bg-[radial-gradient(circle_at_top,_rgba(45,212,191,0.18),_transparent_60%)]"></div>
-              </div>
-              <div class="relative flex flex-col flex-1 p-6 sm:p-8">
-                <h2 class="text-2xl font-bold text-white mb-0.5">Stride</h2>
-                <p class="text-xs text-neutral-500 mb-5">Android · Spring Boot</p>
-                <div class="relative h-40 sm:h-44 mb-5 rounded-2xl border border-neutral-800 bg-neutral-950/80 overflow-hidden">
-                  <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top,_rgba(52,211,153,0.5),_transparent_65%)]"></div>
-                  <div class="absolute inset-0 px-4 py-3 flex flex-col gap-2">
-                    <!-- header -->
-                    <div class="flex items-center justify-between">
-                      <span class="text-[9px] uppercase tracking-[0.15em] text-neutral-500">Today’s Session</span>
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[9px] text-emerald-400">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-[pulse_1.8s_ease-in-out_infinite]"></span>
-                        Coach Alex
-                      </span>
-                    </div>
-                    <!-- exercise rows -->
-                    <div class="flex flex-col gap-1.5">
-                      <!-- completed -->
-                      <div class="flex items-center gap-2.5 rounded-xl bg-neutral-900/80 border border-neutral-800 px-3 py-1.5">
-                        <div class="h-4 w-4 rounded-full bg-emerald-500/20 border border-emerald-500/60 flex items-center justify-center flex-shrink-0">
-                          <svg class="h-2.5 w-2.5 text-emerald-400" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <span class="flex-1 text-[10px] text-neutral-300">Squat</span>
-                        <span class="text-[9px] text-neutral-500">4 × 8</span>
-                        <div class="w-12 h-1 rounded-full bg-neutral-800 overflow-hidden"><div class="h-full w-full bg-emerald-500 rounded-full"></div></div>
-                      </div>
-                      <!-- in progress -->
-                      <div class="flex items-center gap-2.5 rounded-xl bg-neutral-900/80 border border-emerald-500/25 px-3 py-1.5">
-                        <div class="h-4 w-4 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center flex-shrink-0 animate-[pulse_2s_ease-in-out_infinite]">
-                          <div class="h-1.5 w-1.5 rounded-full bg-emerald-400"></div>
-                        </div>
-                        <span class="flex-1 text-[10px] text-neutral-200">Bench Press</span>
-                        <span class="text-[9px] text-neutral-500">3 × 10</span>
-                        <div class="w-12 h-1 rounded-full bg-neutral-800 overflow-hidden"><div class="h-full w-7 bg-emerald-500/70 rounded-full"></div></div>
-                      </div>
-                      <!-- pending -->
-                      <div class="flex items-center gap-2.5 rounded-xl bg-neutral-900/40 border border-neutral-800/50 px-3 py-1.5">
-                        <div class="h-4 w-4 rounded-full border border-neutral-700 flex-shrink-0"></div>
-                        <span class="flex-1 text-[10px] text-neutral-500">Deadlift</span>
-                        <span class="text-[9px] text-neutral-600">4 × 6</span>
-                        <div class="w-12 h-1 rounded-full bg-neutral-800 overflow-hidden"></div>
-                      </div>
-                    </div>
-                    <!-- streak footer -->
-                    <div class="flex items-center justify-between mt-auto">
-                      <div class="flex gap-1">
-                        <span class="h-1.5 w-3.5 rounded-full bg-emerald-500"></span>
-                        <span class="h-1.5 w-3.5 rounded-full bg-emerald-500"></span>
-                        <span class="h-1.5 w-3.5 rounded-full bg-emerald-500"></span>
-                        <span class="h-1.5 w-3.5 rounded-full bg-emerald-500"></span>
-                        <span class="h-1.5 w-3.5 rounded-full bg-neutral-700"></span>
-                      </div>
-                      <span class="text-[9px] text-neutral-500">4-day streak</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex-1 space-y-3 mb-5">
-                  <p class="text-sm text-neutral-300">Trainer-first Android app that lets fitness trainers reach and monitor clients directly from their phone.</p>
-                  <p class="text-sm text-neutral-400">Built with Kotlin and Spring Boot. Clients log daily food intake, mood, and body weight — trainers review logs and message clients in real time.</p>
-                </div>
-                <div class="pt-4 border-t border-neutral-800/60">
-                  <a href="https://www.youtube.com/watch?v=pbdyUc6dkDg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-sky-400 hover:text-sky-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
-                    Demo
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- StockSight AI -->
-            <article class="group relative flex flex-col overflow-hidden border border-neutral-800 rounded-3xl bg-neutral-950/80 hover:border-neutral-600 hover:bg-neutral-900/90">
-                <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div class="absolute -inset-20 bg-[radial-gradient(circle_at_top,_rgba(96,165,250,0.22),_transparent_60%)]"></div>
-                </div>
-                <div class="relative flex flex-col flex-1 p-6 sm:p-8">
-                  <h2 class="text-2xl font-bold text-white mb-0.5">StockSight AI</h2>
-                  <p class="text-xs text-neutral-500 mb-5">Python · Keras · Flask</p>
-                  <div id="stocksight-card" class="relative h-40 sm:h-44 mb-5 rounded-2xl border border-neutral-800 bg-neutral-950/80 overflow-hidden">
-                    <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_bottom,_rgba(96,165,250,0.6),_transparent_55%)]"></div>
-                    <div class="absolute inset-0">
-                      <div class="h-full w-full bg-[linear-gradient(to_right,rgba(148,163,184,0.12)_1px,transparent_1px),linear-gradient(to_top,rgba(148,163,184,0.12)_1px,transparent_1px)] bg-[size:18px_18px]"></div>
-                    </div>
-                    <svg id="stocksight-svg" class="relative h-full w-full text-sky-400" viewBox="0 0 200 80" preserveAspectRatio="none">
-                      <polyline id="stocksight-line" fill="none" stroke="currentColor" stroke-width="2" points="0,60 25,55 45,40 65,50 85,30 105,35 125,20 145,32 165,15 185,25 200,10"/>
-                      <line id="stocksight-crosshair" class="stocksight-crosshair" x1="0" y1="0" x2="0" y2="80" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.6"/>
-                      <circle id="stocksight-marker" class="stocksight-crosshair" r="2.5" cx="0" cy="0" fill="currentColor"/>
-                    </svg>
-                  </div>
-                  <div class="flex-1 space-y-3 mb-5">
-                    <p class="text-sm text-neutral-300">LSTM-based tool that predicts next-day stock price movement from historical market data.</p>
-                    <p class="text-sm text-neutral-400">Built with Python, Keras, and Flask. Trains a long short-term memory network on OHLCV data and serves predictions through a lightweight web interface.</p>
-                  </div>
-                  <div class="pt-4 border-t border-neutral-800/60">
-                    <a href="https://github.com/mikeyy2/stock-sight" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-sky-400 hover:text-sky-300">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
-                      GitHub
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-            <!-- DSPLN -->
-            <article class="group relative flex flex-col overflow-hidden border border-neutral-800 rounded-3xl bg-neutral-950/80 hover:border-neutral-600 hover:bg-neutral-900/90">
-                <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div class="absolute -inset-20 bg-[radial-gradient(circle_at_top,_rgba(52,211,153,0.22),_transparent_60%)]"></div>
-                </div>
-                <div class="relative flex flex-col flex-1 p-6 sm:p-8">
-                  <h2 class="text-2xl font-bold text-white mb-0.5">DSPLN</h2>
-                  <p class="text-xs text-neutral-500 mb-5">React · Tailwind · Node · MongoDB</p>
-                  <div class="relative h-40 sm:h-44 mb-5 rounded-2xl border border-neutral-800 bg-neutral-950/80 overflow-hidden">
-                    <div class="absolute inset-0 px-4 py-3 flex flex-col gap-3">
-                      <div class="flex gap-2">
-                        <div class="flex-1 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-between px-3">
-                          <span class="text-[10px] text-neutral-400">Calories</span>
-                          <span class="text-xs text-emerald-400 font-medium">1,980 / 2,200</span>
-                        </div>
-                        <div class="flex-1 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-between px-3">
-                          <span class="text-[10px] text-neutral-400">Protein</span>
-                          <span class="text-xs text-sky-400 font-medium">132g</span>
-                        </div>
-                      </div>
-                      <div class="flex-1 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center">
-                        <div class="flex gap-1">
-                          <span class="h-6 w-1.5 rounded-full bg-emerald-400/70 animate-[pulse_1.9s_ease-in-out_infinite]"></span>
-                          <span class="h-9 w-1.5 rounded-full bg-sky-400/70 animate-[pulse_2.3s_ease-in-out_infinite]"></span>
-                          <span class="h-4 w-1.5 rounded-full bg-indigo-400/70 animate-[pulse_2.7s_ease-in-out_infinite]"></span>
-                          <span class="h-7 w-1.5 rounded-full bg-emerald-400/70 animate-[pulse_2.1s_ease-in-out_infinite]"></span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="flex-1 space-y-3 mb-5">
-                    <p class="text-sm text-neutral-300">Full-stack fitness tracker for logging workouts, meals, and personal body metrics in one place.</p>
-                    <p class="text-sm text-neutral-400">Built with React, Tailwind CSS, Node.js, and MongoDB. Tracks daily macros, workout history, and weight trends with a real-time dashboard.</p>
-                  </div>
-                  <div class="pt-4 border-t border-neutral-800/60">
-                    <a href="https://www.youtube.com/watch?v=Dg7vKsf-yFY" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-sky-400 hover:text-sky-300">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
-                      Demo
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-            <!-- Calcly AI -->
-            <article class="group relative flex flex-col overflow-hidden border border-neutral-800 rounded-3xl bg-neutral-950/80 hover:border-neutral-600 hover:bg-neutral-900/90">
-                <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div class="absolute -inset-20 bg-[radial-gradient(circle_at_top,_rgba(129,140,248,0.22),_transparent_60%)]"></div>
-                </div>
-                <div class="relative flex flex-col flex-1 p-6 sm:p-8">
-                  <h2 class="text-2xl font-bold text-white mb-0.5">Calcly AI</h2>
-                  <p class="text-xs text-neutral-500 mb-5">Botpress</p>
-                  <div class="relative h-40 sm:h-44 mb-5 rounded-2xl border border-neutral-800 bg-neutral-950/80 overflow-hidden">
-                    <div class="absolute inset-0 flex items-center justify-center">
-                      <div class="grid grid-cols-3 gap-4">
-                        <div class="h-10 w-14 rounded-xl border border-neutral-700 bg-neutral-900 flex items-center justify-center text-[10px] text-neutral-400 animate-[pulse_2.4s_ease-in-out_infinite]">User</div>
-                        <div class="h-10 w-14 rounded-xl border border-neutral-700 bg-neutral-900 flex items-center justify-center text-[10px] text-neutral-400 animate-[pulse_3s_ease-in-out_infinite]">Calc</div>
-                        <div class="h-10 w-14 rounded-xl border border-neutral-700 bg-neutral-900 flex items-center justify-center text-[10px] text-neutral-400 animate-[pulse_2.7s_ease-in-out_infinite]">Chat</div>
-                        <div class="col-span-3 h-1 w-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 opacity-70 rounded-full animate-[pulse_2.2s_ease-in-out_infinite]"></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="flex-1 space-y-3 mb-5">
-                    <p class="text-sm text-neutral-300">AI math tutor trained on Iowa State University’s mathematics curriculum to help students work through problems.</p>
-                    <p class="text-sm text-neutral-400">Built with Botpress and integrated into the Calcly web app. Guides students through calculus and linear algebra with step-by-step explanations.</p>
-                  </div>
-                  <div class="pt-4 border-t border-neutral-800/60">
-                    <a href="https://brianccwork.github.io/Calcly/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-sky-400 hover:text-sky-300">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
-                      Launch
-                    </a>
-                  </div>
-                </div>
-              </article>
-
+      <!-- Stride -->
+      <section class="project stride flip" data-tone>
+        <div class="copy">
+          <h2>Stride</h2>
+          <p class="lead">Trainer-first Android app that lets fitness trainers reach and monitor clients directly from their phone.</p>
+          <p>Clients log daily food intake, mood, and body weight. Trainers review logs and message clients in real time.</p>
+          <p class="tech">Built with Kotlin and Spring Boot</p>
+          <a class="button" href="https://www.youtube.com/watch?v=pbdyUc6dkDg" target="_blank" rel="noopener noreferrer">Watch the demo</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="phone">
+            <div class="row between"><b>Today’s session</b><span class="coach">Coach Alex</span></div>
+            <div class="lift done"><i></i><b>Squat</b><span>4 × 8</span><em style="--w:100%"></em></div>
+            <div class="lift now"><i></i><b>Bench press</b><span>3 × 10</span><em style="--w:58%"></em></div>
+            <div class="lift"><i></i><b>Deadlift</b><span>4 × 6</span><em style="--w:0%"></em></div>
+            <div class="bubble">Great depth on those squats. Keep the same weight for bench.</div>
+            <div class="row between streak"><div><s></s><s></s><s></s><s></s><s class="off"></s></div><span>4-day streak</span></div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- EXPERIENCE PANEL -->
-        <section id="tab-experience" class="tab-panel" style="display:none">
-          <div class="tl-wrap">
+      <!-- StockSight AI -->
+      <section class="project stock" data-tone>
+        <div class="copy">
+          <h2>StockSight AI</h2>
+          <p class="lead">LSTM-based tool that predicts next-day stock price movement from historical market data.</p>
+          <p>Trains a long short-term memory network on OHLCV data and serves predictions through a lightweight web interface.</p>
+          <p class="tech">Built with Python, Keras, and Flask</p>
+          <a class="button" href="https://github.com/mikeyy2/stock-sight" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg id="stock-svg" viewBox="0 0 520 340">
+            <path class="grid" d="M0 60H520M0 130H520M0 200H520M0 270H520" />
+            <path class="area" d="M0 262L55 246 100 190 145 222 190 150 235 168 280 112 325 150 370 92 420 120V340H0Z" />
+            <polyline id="stock-line" points="0,262 55,246 100,190 145,222 190,150 235,168 280,112 325,150 370,92 420,120" />
+            <path class="forecast" d="M420 120L500 62" />
+            <circle class="target" cx="500" cy="62" r="8" />
+            <text x="500" y="38" text-anchor="end">Next day</text>
+            <g id="stock-cross"><line y1="0" y2="340" /><circle r="6" /></g>
+          </svg>
+        </div>
+      </section>
 
-            <!-- RSM -->
-            <div class="tl-entry">
-              <div class="tl-dot tl-dot-sky"><div class="tl-dot-inner"></div></div>
-              <div class="flex flex-wrap items-center gap-2 mb-2">
-                <a href="https://rsmus.com/" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">RSM</a>
-                <span class="text-xs px-2 py-0.5 rounded-full border border-neutral-800 text-neutral-500">Summer 2026</span>
-              </div>
-              <p class="text-sm font-semibold text-white mb-1 text-left">Incoming Application Development Intern</p>
-              <p class="text-xs text-neutral-400 leading-relaxed text-left">Joining RSM to ship production-grade features in a consulting environment.</p>
+      <!-- DSPLN -->
+      <section class="project dspln flip" data-tone>
+        <div class="copy">
+          <h2>DSPLN</h2>
+          <p class="lead">Full-stack fitness tracker for logging workouts, meals, and personal body metrics in one place.</p>
+          <p>Tracks daily macros, workout history, and weight trends with a real-time dashboard.</p>
+          <p class="tech">Built with React, Tailwind CSS, Node.js, and MongoDB</p>
+          <a class="button" href="https://www.youtube.com/watch?v=Dg7vKsf-yFY" target="_blank" rel="noopener noreferrer">Watch the demo</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="dash">
+            <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" /><circle class="fill" cx="100" cy="100" r="84" pathLength="100" stroke-dasharray="90 100" transform="rotate(-90 100 100)" /><text x="100" y="104">1,980</text><text class="sm" x="100" y="128">of 2,200 cal</text></svg>
+            <div class="side">
+              <div><b>132 g</b><span>Protein</span></div>
+              <div class="bars"><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:35%"></i><i style="--h:95%"></i><i style="--h:65%"></i></div>
+              <span>Workouts this week</span>
             </div>
-
-            <!-- Drew’s Mobile Detailing -->
-            <div class="tl-entry">
-              <div class="tl-dot tl-dot-green"><div class="tl-dot-inner"></div></div>
-              <div class="flex flex-wrap items-center gap-2 mb-2">
-                <a href="https://drewsmobiledetailing.co/" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Drew’s Mobile Detailing</a>
-                <span class="text-xs px-2 py-0.5 rounded-full border border-neutral-800 text-neutral-500">2024</span>
-              </div>
-              <p class="text-sm font-semibold text-white mb-1 text-left">Web Developer</p>
-              <p class="text-xs text-neutral-400 leading-relaxed text-left">Built a mobile-first scheduling and marketing site so customers can browse services, check availability, and book detailing appointments online.</p>
-            </div>
-
-            <!-- Biltmore Country Club -->
-            <div class="tl-entry">
-              <div class="tl-dot tl-dot-gray"><div class="tl-dot-inner"></div></div>
-              <div class="flex flex-wrap items-center gap-2 mb-2">
-                <a href="https://www.biltmore-cc.com/" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Biltmore Country Club</a>
-                <span class="text-xs px-2 py-0.5 rounded-full border border-neutral-800 text-neutral-500">2017 – Present</span>
-              </div>
-              <p class="text-sm font-semibold text-white mb-1 text-left">Caddie · Barrington, IL</p>
-              <p class="text-xs text-neutral-400 leading-relaxed text-left">On-course caddie for member and tournament rounds, building long-term relationships and situational awareness under pressure.</p>
-            </div>
-
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <!-- Calcly AI -->
+      <section class="project calcly" data-tone>
+        <div class="copy">
+          <h2>Calcly AI</h2>
+          <p class="lead">AI math tutor trained on Iowa State University’s mathematics curriculum to help students work through problems.</p>
+          <p>Guides students through calculus and linear algebra with step-by-step explanations, right inside the Calcly web app.</p>
+          <p class="tech">Built with Botpress</p>
+          <a class="button" href="https://brianccwork.github.io/Calcly/" target="_blank" rel="noopener noreferrer">Launch Calcly</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="chat">
+            <p class="me">How do I differentiate x² sin x?</p>
+            <p>It’s a product, so use the product rule. Take u = x² and v = sin x.</p>
+            <p>Then u′ = 2x and v′ = cos x.</p>
+            <p class="answer">2x sin x + x² cos x</p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-neutral-900 py-4 mt-8">
-      <div
-        class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-[11px] sm:text-xs text-neutral-500 text-center"
-      >
-        <span>© <span id="year"></span> Michael Proeschel</span>
+    <footer id="contact" data-tone>
+      <div class="reach">
+        <h2>Get in touch</h2>
+        <a class="mail" href="mailto:mikeypro24@gmail.com">mikeypro24@gmail.com</a>
+        <div class="foot-links">
+          <a class="link" href="https://www.linkedin.com/in/michael-proeschel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="link" href="https://github.com/mikeyy2" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
+
+      <!-- Ryder: script.js draws the .ink lines in the order they appear here -->
+      <div class="ryder" id="ryder">
+        <!-- Handwriting and dog are both single pen strokes -->
+        <svg class="says" viewBox="0 0 805 240" role="img" aria-label="this is my dog ryder, say hi!">
+            <g transform="translate(12 90) rotate(-2) skewX(-7)"><path class="ink" d="M12-68C11-45 9-20 12-8C14 1 22 1 27-4" /><path class="ink" d="M0-42H26" /></g>
+            <g transform="translate(48 88) rotate(1) skewX(-7)"><path class="ink" d="M6-78C5-50 4-25 4 0C6-20 14-40 25-40C36-40 32-18 35 0" /></g>
+            <g transform="translate(97 91) rotate(0) skewX(-7)"><path class="ink" d="M5-40C4-25 4-10 6 0" /><path class="ink" d="M6-59V-58" /></g>
+            <g transform="translate(118 92) rotate(-1) skewX(-7)"><path class="ink" d="M27-35C20-44 5-42 6-31C7-20 28-22 27-9C26 4 8 4 2-5" /></g>
+            <g transform="translate(181 91) rotate(-2) skewX(-7)"><path class="ink" d="M5-40C4-25 4-10 6 0" /><path class="ink" d="M6-59V-58" /></g>
+            <g transform="translate(202 87) rotate(1) skewX(-7)"><path class="ink" d="M27-35C20-44 5-42 6-31C7-20 28-22 27-9C26 4 8 4 2-5" /></g>
+            <g transform="translate(265 92) rotate(-1) skewX(-7)"><path class="ink" d="M4-40C5-25 5-12 4 0C6-20 12-40 21-40C31-40 28-18 29 0C31-20 37-40 46-40C57-40 53-18 56 0" /></g>
+            <g transform="translate(335 89) rotate(2) skewX(-7)"><path class="ink" d="M4-40C5-20 10-8 18-8C27-8 31-24 32-40C33-10 32 10 26 24C20 36 6 34 4 22" /></g>
+            <g class="dog-word" transform="translate(405 88) rotate(1) skewX(-7)"><path class="ink" d="M31-30C25-44 4-42 4-20C4 4 26 4 32-18" /><path class="ink" d="M35-78C33-50 32-20 36 0" /></g>
+            <g transform="translate(455 91) rotate(0) skewX(-7)"><path class="ink" d="M20-40C6-41 3-26 4-16C6 4 32 4 34-18C35-34 26-42 16-39" /></g>
+            <g transform="translate(502 92) rotate(-1) skewX(-7)"><path class="ink" d="M31-30C25-44 4-42 4-20C4 2 26 2 32-20" /><path class="ink" d="M33-40C34-10 34 10 28 24C20 36 6 32 4 22" /></g>
+            <g transform="translate(573 91) rotate(-2) skewX(-7)"><path class="ink" d="M5-40C6-26 5-12 5 0C6-18 12-40 28-36" /></g>
+            <g transform="translate(608 87) rotate(1) skewX(-7)"><path class="ink" d="M4-40C5-20 10-8 18-8C27-8 31-24 32-40C33-10 32 10 26 24C20 36 6 34 4 22" /></g>
+            <g transform="translate(654 90) rotate(0) skewX(-7)"><path class="ink" d="M31-30C25-44 4-42 4-20C4 4 26 4 32-18" /><path class="ink" d="M35-78C33-50 32-20 36 0" /></g>
+            <g transform="translate(704 92) rotate(-1) skewX(-7)"><path class="ink" d="M5-20C18-18 32-22 31-31C29-43 4-44 4-19C4 4 26 4 33-7" /></g>
+            <g transform="translate(747 89) rotate(2) skewX(-7)"><path class="ink" d="M5-40C6-26 5-12 5 0C6-18 12-40 28-36" /></g>
+            <g transform="translate(782 90) rotate(-2) skewX(-7)"><path class="ink" d="M7-3C8 4 6 10 1 15" /></g>
+            <g transform="translate(12 206) rotate(-2) skewX(-7)"><path class="ink" d="M27-35C20-44 5-42 6-31C7-20 28-22 27-9C26 4 8 4 2-5" /></g>
+            <g transform="translate(51 204) rotate(1) skewX(-7)"><path class="ink" d="M31-30C25-44 4-42 4-20C4 4 26 4 32-18" /><path class="ink" d="M33-40C32-20 32-8 37 0" /></g>
+            <g transform="translate(100 207) rotate(0) skewX(-7)"><path class="ink" d="M4-40C5-20 10-8 18-8C27-8 31-24 32-40C33-10 32 10 26 24C20 36 6 34 4 22" /></g>
+            <g transform="translate(170 205) rotate(2) skewX(-7)"><path class="ink" d="M6-78C5-50 4-25 4 0C6-20 14-40 25-40C36-40 32-18 35 0" /></g>
+            <g transform="translate(219 207) rotate(-2) skewX(-7)"><path class="ink" d="M5-40C4-25 4-10 6 0" /><path class="ink" d="M6-59V-58" /></g>
+            <g transform="translate(240 203) rotate(1) skewX(-7)"><path class="ink" d="M10-78C9-55 8-35 7-22" /><path class="ink" d="M6-2V-1" /></g>
+            <!-- Paw prints walking over the word "dog" -->
+            <g transform="translate(413 -12) rotate(84)"><g class="paw"><path d="M0-1C6-1 8 5 11 8C14 13 9 17 5 15C2 14-2 14-5 15C-9 17-14 13-11 8C-8 5-6-1 0-1Z" /><ellipse cx="-11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(-28 -11.5 -2)" /><ellipse cx="-4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(-8 -4.6 -9)" /><ellipse cx="4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(8 4.6 -9)" /><ellipse cx="11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(28 11.5 -2)" /></g></g>
+            <g transform="translate(459 -43) rotate(78)"><g class="paw"><path d="M0-1C6-1 8 5 11 8C14 13 9 17 5 15C2 14-2 14-5 15C-9 17-14 13-11 8C-8 5-6-1 0-1Z" /><ellipse cx="-11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(-28 -11.5 -2)" /><ellipse cx="-4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(-8 -4.6 -9)" /><ellipse cx="4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(8 4.6 -9)" /><ellipse cx="11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(28 11.5 -2)" /></g></g>
+            <g transform="translate(504 -17) rotate(88)"><g class="paw"><path d="M0-1C6-1 8 5 11 8C14 13 9 17 5 15C2 14-2 14-5 15C-9 17-14 13-11 8C-8 5-6-1 0-1Z" /><ellipse cx="-11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(-28 -11.5 -2)" /><ellipse cx="-4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(-8 -4.6 -9)" /><ellipse cx="4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(8 4.6 -9)" /><ellipse cx="11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(28 11.5 -2)" /></g></g>
+            <g transform="translate(550 -46) rotate(81)"><g class="paw"><path d="M0-1C6-1 8 5 11 8C14 13 9 17 5 15C2 14-2 14-5 15C-9 17-14 13-11 8C-8 5-6-1 0-1Z" /><ellipse cx="-11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(-28 -11.5 -2)" /><ellipse cx="-4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(-8 -4.6 -9)" /><ellipse cx="4.6" cy="-9" rx="3.6" ry="5.3" transform="rotate(8 4.6 -9)" /><ellipse cx="11.5" cy="-2" rx="3.4" ry="4.9" transform="rotate(28 11.5 -2)" /></g></g>
+        </svg>
+        <button type="button" aria-label="Say hi to Ryder">
+          <svg class="dog" viewBox="38 48 474 326" aria-hidden="true">
+            <path class="ink" d="M62 98C76 97 88 94 97 88C101 76 110 64 126 59C146 53 166 59 176 74" />
+            <path class="ink nose" d="M62 98C52 95 44 101 46 109C48 117 58 117 62 111C64 106 64 102 62 98Z" />
+            <path class="ink" d="M51 116C51 125 56 130 65 131C81 133 98 131 112 119" />
+            <path class="ink" d="M74 133C69 148 71 161 80 161C89 161 91 147 90 132" />
+            <path class="ink" d="M91 148C103 149 114 146 122 141" />
+            <path class="ink eye" d="M108 93V95" />
+            <path class="ink" d="M100 80C104 75 110 75 115 79" />
+            <path class="ink" d="M142 74C129 84 125 108 131 128C136 143 150 146 160 134C171 120 174 98 168 84" />
+            <path class="ink" d="M121 144C122 160 118 174 110 188C116 188 119 189 122 191C114 202 110 212 109 224C115 223 119 224 123 226C121 238 124 248 132 256" />
+            <path class="ink" d="M176 74C184 96 196 120 218 133C238 145 270 146 306 144C340 142 370 142 394 152" />
+            <path class="ink" d="M124 252C125 282 123 316 120 340C109 343 104 353 109 361H130" />
+            <path class="ink" d="M140 246C147 280 147 316 146 346C134 349 128 361 134 370H175C183 364 181 353 177 347C177 320 184 290 200 262" />
+            <path class="ink" d="M143 370V361M156 370V361" />
+            <path class="ink" d="M198 262C208 274 220 279 233 279C233 275 232 272 231 269C250 277 268 278 285 275C284 271 283 269 281 266C306 268 330 264 350 253" />
+            <path class="ink" d="M351 262C354 280 351 296 343 312C338 326 335 338 332 348C320 350 316 359 321 365H350" />
+            <path class="ink" d="M356 212C346 238 352 262 370 278C381 289 384 302 381 320C379 334 377 342 374 348C361 350 355 362 362 370H404C413 365 412 354 408 348C411 326 413 306 407 290C400 276 400 264 406 252C414 236 415 218 409 202" />
+            <path class="ink" d="M371 370V361M384 370V361" />
+            <path class="ink" d="M196 176C207 196 210 216 204 234" />
+            <path class="ink" d="M222 196C228 207 230 216 228 226" />
+            <g class="tail">
+              <path class="ink" d="M394 152C422 152 446 138 458 112C466 93 481 83 494 90C509 99 507 128 497 150C494 146 491 144 488 143C482 164 470 180 456 192C455 187 452 184 449 182C438 194 424 201 409 202" />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <p class="legal">© <span id="year">2026</span> Michael Proeschel</p>
     </footer>
 
-    <!-- Tab logic -->
-    <script>
-      // Tabs
-      const tabButtons = document.querySelectorAll(".tab-button");
-      const tabPanels = document.querySelectorAll(".tab-panel");
-
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetId = btn.getAttribute("data-target");
-
-          tabButtons.forEach((b) => {
-            b.classList.remove("bg-white", "text-black");
-            b.classList.add("text-neutral-300");
-          });
-
-          btn.classList.add("bg-white", "text-black");
-          btn.classList.remove("text-neutral-300");
-
-          tabPanels.forEach((panel) => {
-            panel.style.display = panel.id === targetId ? "block" : "none";
-          });
-        });
-      });
-
-      // Theme toggle
-      const bodyEl = document.body;
-      const themeToggleBtn = document.getElementById("theme-toggle");
-
-      function updateThemeIcon() {
-        if (bodyEl.classList.contains("theme-light")) {
-          themeToggleBtn.textContent = "☾";
-        } else {
-          themeToggleBtn.textContent = "☀";
-        }
-      }
-
-      themeToggleBtn.addEventListener("click", () => {
-        bodyEl.classList.toggle("theme-light");
-        updateThemeIcon();
-      });
-
-      updateThemeIcon();
-
-      // Typewriter
-      (async () => {
-        const el     = document.getElementById("typewriter");
-        const cursor = document.getElementById("tw-cursor");
-        const wait   = ms => new Promise(r => setTimeout(r, ms));
-
-        const type = async (text, speed = 72) => {
-          for (const ch of text) { el.textContent += ch; await wait(speed); }
-        };
-        const erase = async (count, speed = 45) => {
-          for (let i = 0; i < count; i++) {
-            el.textContent = el.textContent.slice(0, -1);
-            await wait(speed);
-          }
-        };
-
-        await wait(300);
-        await type("Hi, I'm Mikey");
-        await wait(700);
-        await erase(5);          // remove "Mikey"
-        await wait(180);
-        await type("Michael Proeschel");
-        cursor.classList.add("done");
-
-        // ── Pointer + context menu paste ──────────────────────────────
-        const bioEl   = document.getElementById("bio-text");
-        const bioText = "I am a Software Engineering student at Iowa State University with an Applied AI minor. In my free time you can find me on the course or in the gym. Check out what I have done below and feel free to reach out!";
-
-        // Build fake pointer SVG
-        const ptr = document.createElement("div");
-        ptr.id = "fake-ptr";
-        ptr.innerHTML = `<svg viewBox="0 0 14 22" width="18" height="28" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 0L0 18L4 13L6.5 20L9 19L6.5 12L12 12Z"
-            fill="white" stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"/>
-        </svg>`;
-        document.body.appendChild(ptr);
-
-        // Build fake context menu
-        const ctx = document.createElement("div");
-        ctx.className = "fake-ctx";
-        ctx.innerHTML = `
-          <div class="ctx-row dim">Undo <span>⌘Z</span></div>
-          <div class="ctx-divider"></div>
-          <div class="ctx-row dim">Cut <span>⌘X</span></div>
-          <div class="ctx-row dim">Copy <span>⌘C</span></div>
-          <div class="ctx-row" id="ctx-paste-row">Paste <span>⌘V</span></div>
-          <div class="ctx-divider"></div>
-          <div class="ctx-row dim">Select All <span>⌘A</span></div>`;
-        document.body.appendChild(ctx);
-
-        const moveTo = (x, y) => { ptr.style.left = x + "px"; ptr.style.top = y + "px"; };
-
-        // Get target: bio paragraph position
-        const bioRect = bioEl.parentElement.getBoundingClientRect();
-        const destX   = bioRect.left + 18;
-        const destY   = bioRect.top  + 10;
-
-        // Start from right edge, same height
-        moveTo(window.innerWidth * 0.72, destY - 40);
-        await wait(350);
-        ptr.style.opacity = "1";
-        await wait(80);
-
-        // Glide to bio area
-        moveTo(destX, destY);
-        await wait(620);
-
-        // Right-click flash
-        ptr.classList.add("click-anim");
-        await wait(90);
-        ptr.classList.remove("click-anim");
-        ptr.style.transition = "opacity 0.15s ease, left 0.3s cubic-bezier(.4,0,.2,1), top 0.3s cubic-bezier(.4,0,.2,1)";
-
-        // Show context menu
-        ctx.style.left = (destX + 6)  + "px";
-        ctx.style.top  = (destY + 8)  + "px";
-        await wait(60);
-        ctx.classList.add("open");
-        await wait(420);
-
-        // Move to Paste row
-        const pasteRow  = document.getElementById("ctx-paste-row");
-        const pasteRect = pasteRow.getBoundingClientRect();
-        moveTo(pasteRect.left + 16, pasteRect.top + 7);
-        await wait(380);
-
-        // Highlight Paste
-        pasteRow.classList.add("hi");
-        await wait(260);
-
-        // Click
-        ptr.classList.add("click-anim");
-        await wait(90);
-        ptr.classList.remove("click-anim");
-
-        // Dismiss menu & paste text
-        ctx.style.opacity = "0";
-        ctx.style.transform = "scale(0.94)";
-        await wait(140);
-        ctx.remove();
-        bioEl.innerText = bioText;
-
-        // Drift cursor away and fade
-        moveTo(destX + 60, destY + 40);
-        ptr.style.opacity = "0";
-        await wait(550);
-        ptr.remove();
-      })();
-
-      // Footer year
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // === StockSight stock preview effect ===
-      const stockCard = document.getElementById("stocksight-card");
-      const stockSvg = document.getElementById("stocksight-svg");
-      const stockPath = document.getElementById("stocksight-line");
-      const crosshair = document.getElementById("stocksight-crosshair");
-      const markerDot = document.getElementById("stocksight-marker");
-
-      function getPointAtX(path, targetX) {
-        const total = path.getTotalLength();
-        let start = 0;
-        let end = total;
-        let point = path.getPointAtLength(0);
-
-        // Binary search along the path length to approximate the given x
-        for (let i = 0; i < 20; i++) {
-          const mid = (start + end) / 2;
-          point = path.getPointAtLength(mid);
-
-          if (point.x < targetX) {
-            start = mid;
-          } else {
-            end = mid;
-          }
-        }
-        return point;
-      }
-
-      if (stockCard && stockSvg && stockPath && crosshair && markerDot) {
-        stockCard.addEventListener("mousemove", (e) => {
-          const rect = stockSvg.getBoundingClientRect();
-
-          // x in SVG coordinates (0–200 because of viewBox)
-          let x = e.clientX - rect.left;
-          x = Math.max(0, Math.min(rect.width, x));
-          const svgX = (x / rect.width) * 200;
-
-          const pt = getPointAtX(stockPath, svgX);
-
-          // Move the vertical line
-          crosshair.setAttribute("x1", pt.x);
-          crosshair.setAttribute("x2", pt.x);
-          crosshair.setAttribute("y1", 0);
-          crosshair.setAttribute("y2", 80);
-
-          // Move the marker dot
-          markerDot.setAttribute("cx", pt.x);
-          markerDot.setAttribute("cy", pt.y);
-
-          crosshair.style.opacity = 1;
-          markerDot.style.opacity = 1;
-        });
-
-        stockCard.addEventListener("mouseleave", () => {
-          crosshair.style.opacity = 0;
-          markerDot.style.opacity = 0;
-        });
-      }
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
