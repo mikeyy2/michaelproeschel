@@ -30,6 +30,7 @@ function paint() {
   }
   const rgb = from.map((c, k) => Math.round(c + (to[k] - c) * t));
   root.style.setProperty("--bg", `rgb(${rgb})`);
+  $("theme-color").content = `rgb(${rgb})`; // tints the phone's status bar to match
 }
 
 let queued = false;

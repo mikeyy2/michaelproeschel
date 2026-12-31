@@ -14,8 +14,8 @@
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="images/site.webmanifest" />
-    <meta name="theme-color" content="#1e1e1e" />
-    <link rel="stylesheet" href="style.css" />
+    <meta id="theme-color" name="theme-color" content="#1e1e1e" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <!-- Lock scrolling before first paint; script.js unlocks it when the intro ends -->
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -115,11 +115,11 @@
         </div>
         <div class="art" aria-hidden="true">
           <div class="dash">
-            <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" /><circle class="fill" cx="100" cy="100" r="84" pathLength="100" stroke-dasharray="90 100" transform="rotate(-90 100 100)" /><text x="100" y="104">1,980</text><text class="sm" x="100" y="128">of 2,200 cal</text></svg>
+            <svg class="ring" viewBox="6 6 188 188"><circle cx="100" cy="100" r="84" /><circle class="fill" cx="100" cy="100" r="84" stroke-dasharray="475 528" transform="rotate(-90 100 100)" /><text x="100" y="104">1,980</text><text class="sm" x="100" y="128">of 2,200 cal</text></svg>
             <div class="side">
-              <div><b>132 g</b><span>Protein</span></div>
+              <div class="protein"><b>132 g</b><span>Protein</span></div>
               <div class="bars"><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:35%"></i><i style="--h:95%"></i><i style="--h:65%"></i></div>
-              <span>Workouts this week</span>
+              <span class="bars-label">Workouts this week</span>
             </div>
           </div>
         </div>
@@ -136,9 +136,9 @@
         </div>
         <div class="art" aria-hidden="true">
           <div class="chat">
-            <p class="me">How do I differentiate x² sin x?</p>
-            <p>It’s a product, so use the product rule. Take u = x² and v = sin x.</p>
-            <p>Then u′ = 2x and v′ = cos x.</p>
+            <p class="me">How do I differentiate <span class="math">x² sin x</span>?</p>
+            <p>It’s a product, so use the product rule. Take <span class="math">u = x²</span> and <span class="math">v = sin x</span>.</p>
+            <p>Then <span class="math">u′ = 2x</span> and <span class="math">v′ = cos x</span>.</p>
             <p class="answer">2x sin x + x² cos x</p>
           </div>
         </div>
@@ -219,6 +219,6 @@
       <p class="legal">© <span id="year">2026</span> Michael Proeschel</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>

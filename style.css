@@ -59,7 +59,7 @@
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scrollbar-gutter: stable; background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; background: var(--bg); }
 html.intro { overflow: hidden; touch-action: none; }
 body {
   margin: 0;
@@ -167,6 +167,7 @@ h1 { font-size: clamp(34px, 7.4vw, 92px); min-height: 1.05em; white-space: nowra
 .flip .copy { order: 2; }
 .copy h2 { font-size: clamp(40px, 5.6vw, 72px); }
 .copy p { margin-top: 18px; color: var(--soft); max-width: 34em; }
+.copy p { text-wrap: pretty; }
 .copy .lead { color: var(--ink); font-size: clamp(20px, 1.9vw, 24px); line-height: 1.4; }
 .copy .tech { color: var(--accent); font-weight: 600; }
 .copy .button { margin-top: 30px; }
@@ -214,7 +215,7 @@ h1 { font-size: clamp(34px, 7.4vw, 92px); min-height: 1.05em; white-space: nowra
 .streak span { font-size: 14px; }
 
 /* StockSight: chart you can trace with the pointer */
-#stock-svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+#stock-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 #stock-svg .grid { stroke: var(--line); }
 #stock-svg .area { fill: var(--accent); opacity: 0.13; }
 #stock-line, .forecast { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
@@ -227,6 +228,8 @@ h1 { font-size: clamp(34px, 7.4vw, 92px); min-height: 1.05em; white-space: nowra
 
 /* DSPLN: dashboard */
 .dash { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
+/* Explicit size: Safari otherwise ignores the grid column and overgrows the ring */
+.ring { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .dash circle { fill: none; stroke: var(--line); stroke-width: 18; }
 .dash .fill { stroke: var(--accent); stroke-linecap: round; }
 .dash text { fill: var(--ink); text-anchor: middle; font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
@@ -239,6 +242,7 @@ h1 { font-size: clamp(34px, 7.4vw, 92px); min-height: 1.05em; white-space: nowra
 /* Calcly: chat */
 .chat { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-size: clamp(16px, 1.5vw, 19px); }
 .chat p { max-width: 82%; padding: 14px 20px; border-radius: 20px 20px 20px 5px; background: var(--panel); }
+.chat .math { color: inherit; white-space: nowrap; }
 .chat .me { align-self: flex-end; border-radius: 20px 20px 5px 20px; background: var(--accent); color: var(--on); }
 .chat .answer { background: none; border: 2px solid var(--accent); font-size: clamp(20px, 2.3vw, 29px); font-weight: 600; }
 
@@ -262,7 +266,8 @@ footer h2 { font-size: 24px; letter-spacing: -0.01em; }
 .says { grid-area: 1 / 1; align-self: end; width: min(100%, 500px); margin-bottom: clamp(20px, 5vw, 70px); }
 .ryder button { grid-area: 1 / 2; align-self: end; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .ryder svg { display: block; overflow: visible; }
-.dog { width: 100%; }
+.dog { width: 100%; height: auto; }
+.says { height: auto; }
 .ink { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 .says .ink { stroke-width: 6.5; }
 .eye { stroke-width: 10; }
@@ -280,6 +285,19 @@ footer h2 { font-size: 24px; letter-spacing: -0.01em; }
   .ryder button { grid-area: auto; justify-self: center; width: min(420px, 100%); }
   .project, .flip { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 48px; min-height: 0; padding: 88px 0; }
   .flip .copy { order: 0; }
+
+  /* DSPLN: ring beside protein, bars full width underneath */
+  .dash { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px 24px; max-width: 460px; }
+  .side { display: contents; }
+  .side .protein { align-self: center; }
+  .side b { font-size: 44px; }
+  .bars, .bars-label { grid-column: 1 / -1; }
+  .bars { gap: 10px; height: 120px; margin: 0; }
+  .bars-label { margin-top: -16px; }
+  .dash .sm { font-size: 16px; }
+
+  .chat p { max-width: 90%; padding: 13px 18px; }
+  #stock-svg text { font-size: 24px; }
 }
 @media (max-width: 600px) {
   /* Two lines, with the height reserved so typing doesn't shift the page */
